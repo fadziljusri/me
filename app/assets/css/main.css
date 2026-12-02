@@ -1,0 +1,52 @@
+/* Keep the original Bulma 0.7 palette (Bulma 1 changed these defaults) */
+:root {
+  --bulma-link-h: 217deg;
+  --bulma-link-s: 71%;
+  --bulma-link-l: 53%;
+  --bulma-success-h: 141deg;
+  --bulma-success-s: 71%;
+  --bulma-success-l: 48%;
+  --bulma-warning-h: 48deg;
+  --bulma-warning-s: 100%;
+  --bulma-warning-l: 67%;
+  --bulma-dark-h: 0deg;
+  --bulma-dark-s: 0%;
+  --bulma-dark-l: 21%;
+}
+
+html {
+  font-size: 16px;
+  word-spacing: 1px;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'Titillium Web', sans-serif;
+}
+
+.section {
+  max-width: 920px;
+  margin-top: 52px !important; /* navbar */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem 1.5rem;
+}
+
+.is-marginless-bottom {
+  margin-bottom: 0 !important;
+}
+
+.card-content h3 {
+  text-align: center;
+}
