@@ -1,13 +1,21 @@
 import { config, library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
-  faAnglesRight,
-  faCode,
+  faArrowRight,
+  faBars,
+  faCertificate,
+  faCreditCard,
   faEnvelope,
-  faFileLines,
+  faGraduationCap,
+  faLanguage,
+  faLayerGroup,
   faLocationDot,
-  faPhone,
+  faMoon,
+  faRobot,
+  faSitemap,
+  faSun,
   faUpRightFromSquare,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import { faFaceMehBlank } from '@fortawesome/free-regular-svg-icons'
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
@@ -16,13 +24,21 @@ import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 config.autoAddCss = false
 
 library.add(
-  faAnglesRight,
-  faCode,
+  faArrowRight,
+  faBars,
+  faCertificate,
+  faCreditCard,
   faEnvelope,
-  faFileLines,
+  faGraduationCap,
+  faLanguage,
+  faLayerGroup,
   faLocationDot,
-  faPhone,
+  faMoon,
+  faRobot,
+  faSitemap,
+  faSun,
   faUpRightFromSquare,
+  faXmark,
   faFaceMehBlank,
   faGithub,
   faLinkedin,

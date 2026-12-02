@@ -1,52 +1,183 @@
-/* Keep the original Bulma 0.7 palette (Bulma 1 changed these defaults) */
-:root {
-  --bulma-link-h: 217deg;
-  --bulma-link-s: 71%;
-  --bulma-link-l: 53%;
-  --bulma-success-h: 141deg;
-  --bulma-success-s: 71%;
-  --bulma-success-l: 48%;
-  --bulma-warning-h: 48deg;
-  --bulma-warning-s: 100%;
-  --bulma-warning-l: 67%;
-  --bulma-dark-h: 0deg;
-  --bulma-dark-s: 0%;
-  --bulma-dark-l: 21%;
+@import 'tailwindcss';
+
+/* Lato (SIL Open Font License), self-hosted latin subset. 400 and 900 are preloaded in nuxt.config.ts */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lato-400.woff2') format('woff2');
 }
 
-html {
-  font-size: 16px;
-  word-spacing: 1px;
-  -ms-text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
-  box-sizing: border-box;
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/lato-700.woff2') format('woff2');
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/lato-900.woff2') format('woff2');
 }
 
-body {
-  font-family: 'Titillium Web', sans-serif;
+/*
+ * Design tokens (dark theme, deep navy from the CV palette).
+ * Contrast on canvas (#0e1726): heading 16.4:1, body 12.1:1, muted 7.0:1, link 8.1:1.
+ * White on brand buttons 4.7:1. decor and line are decorative only (fail text contrast).
+ * Spacing uses Tailwind's 4px scale: 1=4, 2=8, 3=12, 4=16, 6=24, 8=32, 12=48, 16=64.
+ */
+@theme {
+  --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-heading: #f1f5f9;
+  --color-body: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-brand: #3373cb; /* identity blue: fills, buttons, accents */
+  --color-brand-hover: #2b65b8;
+  --color-link: #7db1f5; /* blue text on dark backgrounds */
+  --color-canvas: #0e1726;
+  --color-surface: #152238;
+  --color-line: #263650;
+  --color-line-strong: #3d5378; /* chip outlines: 2.3:1 on canvas */
+  --color-decor: #4b5f7c; /* decoration only: fails text contrast */
+
+  --radius-card: 10px;
+  --radius-btn: 8px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 25%);
+
+  /* Fluid type scale */
+  --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.08;
+  --text-title: clamp(1.5rem, 1.25rem + 1.2vw, 2.125rem);
+  --text-title--line-height: 1.2;
+  --text-page: clamp(1.875rem, 1.5rem + 1.8vw, 3rem);
+  --text-page--line-height: 1.12;
+  --text-section: clamp(1.375rem, 1.2rem + 0.9vw, 2rem);
+  --text-section--line-height: 1.2;
+
+  --breakpoint-xl: 80rem; /* 1280px: 4-column focus grid */
 }
 
-.section {
-  max-width: 920px;
-  margin-top: 52px !important; /* navbar */
-  margin-left: auto;
-  margin-right: auto;
-  padding: 2rem 1.5rem;
+/* Light theme: same tokens, light values. Contrast on canvas (#f8fafc): heading 13.5:1,
+   body 11.6:1, muted 5.1:1, link 5.5:1; white on brand 4.7:1 */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-heading: #172c46;
+  --color-body: #303640;
+  --color-muted: #526d8a;
+  --color-brand-hover: #24579f;
+  --color-link: #2b65b8;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-line: #dce3eb;
+  --color-line-strong: #c5d0dd;
+  --color-decor: #aab9ca;
+  --shadow-card: 0 1px 2px rgb(23 44 70 / 6%);
 }
 
-.is-marginless-bottom {
-  margin-bottom: 0 !important;
+/* `light:` variant for the few things that differ beyond colors (e.g. the toggle icon) */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Theme change crossfade (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
-.card-content h3 {
-  text-align: center;
+@utility container-page {
+  width: 100%;
+  max-width: 70rem; /* 1120px */
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@layer base {
+  html {
+    color-scheme: dark; /* dark scrollbars and native controls */
+    scroll-padding-top: 5rem; /* sticky header + breathing room */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base leading-relaxed text-body antialiased;
+  }
+
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-heading;
+    text-wrap: balance;
+  }
+
+  /* Long words wrap instead of overflowing at narrow widths or large text sizes */
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a {
+    overflow-wrap: break-word;
+  }
+
+  /* Tailwind v4 leaves buttons with the default cursor */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-(--radius-btn) px-5 py-2.5 text-base font-bold transition-colors;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-hover;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-heading hover:border-link hover:text-link;
+}
+
+@utility card {
+  @apply rounded-(--radius-card) border border-line bg-surface shadow-(--shadow-card);
+}
+
+@utility eyebrow {
+  @apply text-sm font-bold tracking-[0.12em] text-link uppercase;
+}
+
+@utility link {
+  @apply font-bold text-link underline decoration-1 underline-offset-4 hover:text-heading;
+}
+
+@utility tag {
+  @apply inline-block rounded-md border border-line-strong bg-surface px-2.5 py-1 text-sm text-body;
 }

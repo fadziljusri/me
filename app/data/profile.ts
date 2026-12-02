@@ -1,0 +1,175 @@
+// Professional profile data. Source of truth: CV V1.2.
+// Keep titles, dates and links here so every page stays consistent.
+
+export const profile = {
+  name: 'Fadzil Jusri',
+  title: 'Full-Stack Software Engineer',
+  positioning: ['Software Architecture', 'Product Engineering', 'AI-Driven Development'],
+  location: 'Selangor, Malaysia',
+  siteUrl: 'https://fadziljusri.com',
+
+  // Professional career start, used to calculate years of experience
+  careerStart: { year: 2017, month: 10 },
+
+  // Permanent public CV. Updated through Google Drive versioning; never change this URL.
+  resumeUrl: 'https://drive.google.com/file/d/0B74ktrbYaAtobExsWTljZEtZYmM/view',
+
+  email: 'fadziljusri@gmail.com',
+
+  social: {
+    github: 'https://github.com/fadziljusri',
+    linkedin: 'https://www.linkedin.com/in/fadziljusri',
+  },
+
+  languages: 'English (fluent) · Bahasa Malaysia (native)',
+} as const
+
+export interface Role {
+  title: string
+  period: string
+  summary: string[]
+}
+
+export interface Employer {
+  company: string
+  roles: Role[]
+}
+
+export const career: Employer[] = [
+  {
+    company: 'Mindvalley, Inc.',
+    roles: [
+      {
+        title: 'Full-Stack Engineer',
+        period: 'Aug 2025 – Present',
+        summary: [
+          'Owned delivery of the Payment Component SDK, adopted by other teams.',
+          'Contributed to a new custom checkout with Stripe Elements and Checkout Sessions for localized payments, and helped drive the subscription plan change architecture.',
+          'Implemented Auth0 social authentication and Elixir backend features for PayPal subscription upgrades.',
+        ],
+      },
+      {
+        title: 'Frontend Developer',
+        period: 'Mar 2023 – Jul 2025',
+        summary: [
+          'Led a production Vue 2 to Vue 3 migration and design system migrations across applications.',
+          'Established automated quality gates with ESLint, Jest and Vue Test Utils in CI.',
+          'Built checkout, billing and subscription features with Stripe, PayPal and Klarna.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'SOCAR Mobility Malaysia',
+    roles: [
+      {
+        title: 'Full-Stack Engineer',
+        period: 'Feb 2020 – Mar 2023',
+        summary: [
+          'Served as interim team lead for seven full-stack team members (five full-time employees, two outsourced contributors).',
+          'Developed backend APIs for SOCAR and TREVO with Node.js, NestJS, Express.js and gRPC, and a worker platform for scheduled notifications, delayed jobs and analytics.',
+          'Built the DASH and Buddy Driver dashboards with Nuxt and Apollo GraphQL, and CMS-enabled business websites deployed with AWS Amplify.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Kidocode',
+    roles: [
+      {
+        title: 'Junior Software Developer',
+        period: 'Oct 2017 – Jan 2020',
+        summary: [
+          'Built a responsive scheduling application (Vue.js, Flask), an internal food ordering app (Angular, Flask) and a Telegram bot with its admin dashboard.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'MCSB Systems',
+    roles: [
+      {
+        title: 'Developer Intern',
+        period: 'May 2016 – Dec 2016',
+        summary: ['Developed software to automate payroll reporting.'],
+      },
+    ],
+  },
+]
+
+export const focusAreas = [
+  { icon: 'layer-group', title: 'Full-Stack Engineering', text: 'Vue and Nuxt frontends with Node.js and NestJS APIs.' },
+  { icon: 'sitemap', title: 'Software Architecture', text: 'Microservices, gRPC APIs and SDKs shared across teams.' },
+  { icon: 'credit-card', title: 'Payments and Billing', text: 'Checkout, plan changes and upgrades on Stripe, PayPal and Klarna.' },
+  { icon: 'robot', title: 'AI-Driven Engineering', text: 'AI agents across the delivery cycle, from Figma designs to pull requests and debugging.' },
+] as const
+
+export const highlights = [
+  {
+    title: 'Payment Component SDK',
+    context: 'Mindvalley',
+    text: 'Delivered a production payment SDK that other teams adopted to embed payments in their sales pages and checkouts.',
+  },
+  {
+    title: 'Custom AI Agents',
+    context: 'Mindvalley',
+    text: 'Designed custom AI agents and MCP-enabled workflows for Figma-based UI implementation, Jira issue management, GitHub pull requests and application debugging.',
+  },
+  {
+    title: 'Frontend Modernization',
+    context: 'Mindvalley',
+    text: 'Led a production Vue 2 to Vue 3 migration and design system migrations, and added ESLint, Jest and Vue Test Utils checks to CI.',
+  },
+  {
+    title: 'Mobility Platform Engineering',
+    context: 'SOCAR Mobility Malaysia',
+    text: 'Built backend APIs, a worker platform and operational dashboards, including DASH, which reached 100,000 jobs created in its first year.',
+  },
+] as const
+
+export const coreSkills = ['JavaScript', 'TypeScript', 'Vue.js', 'Nuxt', 'Node.js', 'NestJS'] as const
+
+export const skillGroups = [
+  {
+    name: 'Frontend',
+    items: ['Vue 2 & 3', 'Tailwind CSS', 'Vite', 'Webpack', 'Design systems'],
+    extra: { label: 'Additional experience', items: ['React', 'Next.js', 'Angular'] },
+  },
+  {
+    name: 'Backend & APIs',
+    items: ['Express.js', 'Elixir', 'Phoenix', 'Laravel', 'Flask', 'REST', 'GraphQL', 'gRPC'],
+  },
+  {
+    name: 'Architecture & Data',
+    items: ['Microservices', 'SDKs', 'MySQL', 'PostgreSQL', 'MongoDB', 'Cloud Firestore'],
+  },
+  {
+    name: 'Payments & Auth',
+    items: ['Stripe', 'PayPal', 'Klarna', 'Auth0'],
+  },
+  {
+    name: 'Quality & DevOps',
+    items: ['Jest', 'Vue Test Utils', 'Cypress', 'Playwright', 'ESLint', 'AWS', 'GitHub Actions', 'CI/CD', 'Git', 'AppSignal', 'Honeycomb'],
+  },
+  {
+    name: 'AI tools & workflows',
+    items: ['Claude', 'Cursor', 'Custom AI agents', 'Agentic workflows', 'Model Context Protocol (MCP)'],
+  },
+  {
+    name: 'Other languages',
+    items: ['PHP', 'Python', 'HTML', 'CSS'],
+  },
+] as const
+
+export const certification = {
+  name: 'Stripe Professional Payments Developer',
+  issuer: 'Stripe',
+  year: 2025,
+  url: 'https://stripecertifications.credential.net/65c8a645-6630-4242-a333-f31f4cbaec51#acc.I31v4cpq',
+} as const
+
+export const education = {
+  degree: 'Bachelor of Technology (Information and Communication Technology)',
+  school: 'Universiti Teknologi PETRONAS',
+  period: '2014 – 2017',
+} as const

@@ -86,3 +86,7 @@ sw.*
 # Nuxt 3+ build output
 .output
 .data
+
+# Playwright
+test-results
+playwright-report
