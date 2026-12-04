@@ -43,8 +43,8 @@ export const career: Employer[] = [
         title: 'Full-Stack Engineer',
         period: 'Aug 2025 – Present',
         summary: [
-          'Owned delivery of the Payment Component SDK, adopted by other teams.',
-          'Contributed to a new custom checkout with Stripe Elements and Checkout Sessions for localized payments, and helped drive the subscription plan change architecture.',
+          'Owned delivery of a reusable Payment Component SDK (Vue, Stripe Elements, PayPal), adopted across seven payment pages and processing about US$89K in its first three months.',
+          'Built the Stripe Checkout Sessions integration for a next-generation custom checkout that processed over US$11M in its first six months, and helped drive the subscription plan change architecture.',
           'Implemented Auth0 social authentication and Elixir backend features for PayPal subscription upgrades.',
         ],
       },
@@ -52,9 +52,9 @@ export const career: Employer[] = [
         title: 'Frontend Developer',
         period: 'Mar 2023 – Jul 2025',
         summary: [
+          "Built the frontend of Mindvalley's first custom checkout with Stripe, which processed over US$132M in gross payment volume over about 2.5 years.",
           'Led a production Vue 2 to Vue 3 migration and design system migrations across applications.',
           'Established automated quality gates with ESLint, Jest and Vue Test Utils in CI.',
-          'Built checkout, billing and subscription features with Stripe, PayPal and Klarna.',
         ],
       },
     ],
@@ -106,19 +106,19 @@ export const focusAreas = [
 
 export const highlights = [
   {
+    title: 'Custom Checkout',
+    context: 'Mindvalley',
+    text: "Built the frontend of Mindvalley's first custom checkout, which processed over US$132M in gross payment volume. Later built the Stripe Checkout Sessions integration for its successor, which passed US$11M in six months.",
+  },
+  {
     title: 'Payment Component SDK',
     context: 'Mindvalley',
-    text: 'Delivered a production payment SDK that other teams adopted to embed payments in their sales pages and checkouts.',
+    text: 'Delivered a reusable Vue and Stripe Elements payment SDK with PayPal support. Seven sales and embedded payment pages adopted it, and it processed about US$89K in its first three months.',
   },
   {
     title: 'Custom AI Agents',
     context: 'Mindvalley',
     text: 'Designed custom AI agents and MCP-enabled workflows for Figma-based UI implementation, Jira issue management, GitHub pull requests and application debugging.',
-  },
-  {
-    title: 'Frontend Modernization',
-    context: 'Mindvalley',
-    text: 'Led a production Vue 2 to Vue 3 migration and design system migrations, and added ESLint, Jest and Vue Test Utils checks to CI.',
   },
   {
     title: 'Mobility Platform Engineering',
