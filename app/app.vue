@@ -1,12 +1,7 @@
-<script setup lang="ts">
-// Dark is the CSS default; only the saved choice (applied by this inline script before paint)
-// or the theme toggle sets <html data-theme="light">. Don't manage data-theme through useHead,
-// or hydration would reset it.
-useHead({
-  script: [{ innerHTML: themeInitScript, tagPosition: 'head', tagPriority: 'critical' }],
-})
-</script>
-
+<!--
+  Dark is the CSS default; only the saved choice (applied before paint by the inline script in nuxt.config.ts)
+  or the theme toggle sets <html data-theme="light">. Don't manage data-theme through useHead, or hydration would reset it.
+-->
 <template>
   <NuxtLayout>
     <NuxtPage />

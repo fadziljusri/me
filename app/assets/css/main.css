@@ -121,6 +121,12 @@
     text-wrap: balance;
   }
 
+  /* Body copy avoids a lone word on its last line (progressive: ignored where unsupported) */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   /* Long words wrap instead of overflowing at narrow widths or large text sizes */
   h1,
   h2,
@@ -151,6 +157,11 @@
       animation-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+
+    /* The reading progress bar tracks scroll position, it isn't decorative motion */
+    .scroll-progress {
+      animation-duration: auto !important;
+    }
   }
 }
 
@@ -178,6 +189,181 @@
   @apply font-bold text-link underline decoration-1 underline-offset-4 hover:text-heading;
 }
 
+/* Figures (money, counts, years): heavy, tight and with equal-width digits so they read as data */
+@utility figure {
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
 @utility tag {
   @apply inline-block rounded-md border border-line-strong bg-surface px-2.5 py-1 text-sm text-body;
+}
+
+/* ---------- Motion ---------- */
+
+/* Shared easing: fast start, soft landing */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero entrance: pure CSS, so it plays on the prerendered HTML before hydration.
+   Stagger with style="--rise-delay: 120ms". */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s var(--ease-out) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+}
+
+/* Scroll reveal (v-reveal directive). Unlayered so it wins over utility transitions while active */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reading progress bar */
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Arrow/icon nudge inside buttons and links: add `group` to the parent, `nudge` to the icon */
+@utility nudge {
+  transition: transform 0.25s var(--ease-out);
+
+  :where(.group):hover &,
+  :where(.group):focus-visible & {
+    transform: translateX(3px);
+  }
+}
+
+/* Halftone portrait (About): an alpha stencil of light dots, set as a dark "plate" in both themes
+   (inked on white it reads overexposed). Neutral slate, so it sits with either palette.
+   Phones: 3:2 landscape crop. From md (48rem): 4:5 portrait. Only the matching stencil is downloaded. */
+.portrait-halftone {
+  background-color: #cbd5e1;
+  mask: url('/images/portrait-halftone-landscape.webp') center / cover no-repeat;
+}
+
+@media (min-width: 48rem) {
+  .portrait-halftone {
+    mask-image: url('/images/portrait-halftone-highlights.webp');
+  }
+}
+
+/* Portrait "pixels in": a solid mosaic of small navy squares, edge to edge with no gaps. Each square fades
+   out in place in a diagonal wave (delays set per cell in HalftonePortrait.vue). */
+@keyframes pixel-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.pixel-cover > span {
+  background-color: #0e1726;
+  /* Hairline overlap so neighbouring squares never show a seam while they're still covering */
+  margin: -0.5px;
+  animation: pixel-out 0.3s var(--ease-out) both;
+}
+
+/* Held until it scrolls into view */
+.pixel-cover.is-waiting > span {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cover {
+    display: none;
+  }
+}
+
+/* ---------- Print / Save as PDF ----------
+   Browsers drop background colours when printing, so force the light palette (dark text on white),
+   show everything the reveal animation is still holding back, and drop screen-only controls. */
+@media print {
+  :root,
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-heading: #111827;
+    --color-body: #1f2937;
+    --color-muted: #4b5563;
+    --color-link: #1d4ed8;
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-line: #d1d5db;
+    --color-line-strong: #9ca3af;
+    --color-decor: #9ca3af;
+    --shadow-card: none;
+  }
+
+  .reveal,
+  .rise {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    /* Show at once: a fade-in transition could be caught mid-way by the print snapshot */
+    transition: none !important;
+  }
+
+  header.sticky {
+    position: static;
+    backdrop-filter: none;
+  }
+
+  /* Controls that do nothing on paper */
+  [role='switch'],
+  .scroll-progress,
+  a[href='#main'] {
+    display: none !important;
+  }
+
+  /* Keep a card, figure or timeline entry together instead of splitting it across pages */
+  .card,
+  #journey-title ~ div ol > li > ul > li,
+  h2,
+  h3,
+  h4 {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
 }

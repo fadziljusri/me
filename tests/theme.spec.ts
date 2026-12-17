@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { gotoHydrated } from './helpers'
+import { gotoHydrated, settleAnimations } from './helpers'
 
 const canvas = (page: import('@playwright/test').Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
 const DARK = 'rgb(14, 23, 38)'
@@ -64,6 +64,7 @@ test.describe('light theme accessibility', () => {
         await page.addInitScript(() => localStorage.setItem('theme', 'light'))
         await page.setViewportSize({ width, height: 900 })
         await page.goto(path)
+        await settleAnimations(page)
         const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
         expect(results.violations.map(v => `${v.id}: ${v.nodes.length}`)).toEqual([])
       })

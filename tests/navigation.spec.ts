@@ -7,49 +7,27 @@ const tabKey = (browserName: string) => (browserName === 'webkit' ? 'Alt+Tab' : 
 const RESUME_URL = 'https://drive.google.com/file/d/0B74ktrbYaAtobExsWTljZEtZYmM/view'
 
 test.describe('mobile navigation', () => {
-  test.use({ viewport: { width: 390, height: 844 } })
+  for (const width of [320, 390]) {
+    test(`links show inline without a menu @ ${width}px`, async ({ page, browserName }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await gotoHydrated(page, '/')
+      const nav = page.getByRole('navigation', { name: 'Main' })
+      await expect(page.getByRole('button', { name: /menu/i })).toHaveCount(0)
+      for (const name of ['Home', 'About', /Resume/]) await expect(nav.getByRole('link', { name })).toBeVisible()
+      await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+      await expect(nav.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', RESUME_URL)
+      // The logo keeps its accessible name when the wordmark is visually hidden
+      await expect(page.getByRole('link', { name: 'Fadzil Jusri' }).first()).toBeVisible()
 
-  test('menu button is keyboard reachable and toggles the disclosure', async ({ page, browserName }) => {
-    await gotoHydrated(page, '/')
-    const button = page.getByRole('button', { name: 'Open menu' })
-    const menu = page.locator('#mobile-menu')
+      // Tab order: skip link → logo → Home → About → Resume
+      for (let i = 0; i < 3; i++) await page.keyboard.press(tabKey(browserName))
+      await expect(nav.getByRole('link', { name: 'Home' })).toBeFocused()
 
-    await expect(button).toHaveAttribute('aria-expanded', 'false')
-    await expect(button).toHaveAttribute('aria-controls', 'mobile-menu')
-    await expect(menu).toBeHidden()
-
-    // Closed menu links are not focusable: tabbing goes skip link → logo → theme toggle → menu button
-    for (let i = 0; i < 4; i++) await page.keyboard.press(tabKey(browserName))
-    await expect(button).toBeFocused()
-
-    await page.keyboard.press('Enter')
-    await expect(page.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true')
-    await expect(menu).toBeVisible()
-    await expect(menu.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
-
-    // Escape closes and returns focus to the button
-    await page.keyboard.press('Escape')
-    await expect(menu).toBeHidden()
-    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
-  })
-
-  test('selecting a destination navigates and closes the menu', async ({ page }) => {
-    await gotoHydrated(page, '/')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    await page.locator('#mobile-menu').getByRole('link', { name: 'About' }).click()
-    await expect(page).toHaveURL(/\/about\/?$/)
-    await expect(page.locator('#mobile-menu')).toBeHidden()
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    await expect(page.locator('#mobile-menu').getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
-  })
-
-  test('menu resume link is the permanent CV URL', async ({ page }) => {
-    await gotoHydrated(page, '/')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    const resume = page.locator('#mobile-menu').getByRole('link', { name: /Resume/ })
-    await expect(resume).toHaveAttribute('href', RESUME_URL)
-    await expect(resume).toHaveAttribute('target', '_blank')
-  })
+      await nav.getByRole('link', { name: 'About' }).click()
+      await expect(page).toHaveURL(/\/about\/?$/)
+      await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
+    })
+  }
 })
 
 test.describe('desktop navigation', () => {
@@ -58,7 +36,6 @@ test.describe('desktop navigation', () => {
   test('links, active state and resume action', async ({ page }) => {
     await gotoHydrated(page, '/about/')
     const nav = page.getByRole('navigation', { name: 'Main' }).first()
-    await expect(page.getByRole('button', { name: 'Open menu' })).toBeHidden()
     await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current', 'page')
     await expect(nav.getByRole('link', { name: /Resume/ })).toHaveAttribute('href', RESUME_URL)

@@ -40,10 +40,10 @@ test.describe('content accuracy', () => {
       await expect(body).not.toContainText(outdated)
     }
     // Interim Team Lead is a responsibility, never a role title
-    await expect(page.locator('#journey-title ~ div h3, #journey-title ~ div p.font-bold')).not.toContainText(['Interim'])
+    await expect(page.locator('#journey-title ~ div h3, #journey-title ~ div h4')).not.toContainText(['Interim'])
     await expect(page.getByText('Full-Stack Engineer', { exact: true })).toHaveCount(2)
     await expect(page.getByText('Frontend Developer', { exact: true })).toHaveCount(1)
-    await expect(body).toContainText('DASH, which reached 100,000 jobs created in its first year')
+    await expect(body).toContainText('100,000jobs created in DASH in its first year')
     await expect(page.getByRole('link', { name: /Verify credential/ })).toHaveAttribute('href', CREDENTIAL_URL)
     for (const link of await page.getByRole('link', { name: /Resume/ }).all()) {
       await expect(link).toHaveAttribute('href', RESUME_URL)

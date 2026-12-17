@@ -1,7 +1,8 @@
 import tailwindcss from '@tailwindcss/vite'
+import { themeInitScript } from './app/theme-init'
 
 const siteUrl = 'https://fadziljusri.com'
-const description = 'Fadzil Jusri is a Full-Stack Software Engineer in Selangor, Malaysia, specializing in payment and subscription systems, software architecture and AI-driven development.'
+const description = 'Fadzil Jusri is a Full-Stack Software Engineer in Malaysia, specializing in payment and subscription systems, software architecture and AI-driven engineering.'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -26,6 +27,12 @@ export default defineNuxtConfig({
   // plugin share one icon library (otherwise icons are missing from the prerendered HTML)
   build: {
     transpile: ['@fortawesome/fontawesome-svg-core', '@fortawesome/vue-fontawesome'],
+  },
+
+  experimental: {
+    // Prerender 404.html as a real page (pages/[...slug].vue) instead of an empty client-rendered shell,
+    // so it ships the layout and the theme script like every other page
+    prerenderErrorPages: true,
   },
 
   nitro: {
@@ -53,9 +60,13 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: `${siteUrl}/og-image.png` },
       ],
+      // Applies a saved light preference before first paint. Set here (not in app.vue) so every generated page,
+      // including 404.html, which renders through error.vue, gets it.
+      script: [{ innerHTML: themeInitScript, tagPosition: 'head', tagPriority: 'critical' }],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'apple-touch-icon', href: '/icon.png' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         // Body text (the LCP element) and headings: fetch fonts with the HTML instead of after the CSS
         { rel: 'preload', href: '/fonts/lato-400.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'preload', href: '/fonts/lato-900.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
@@ -75,7 +86,7 @@ export default defineNuxtConfig({
       description,
       theme_color: '#0e1726',
       background_color: '#0e1726',
-      icons: [{ src: '/icon.png', sizes: '128x128', type: 'image/png' }],
+      icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }],
     },
     generateSW: {
       navigateFallback: null,

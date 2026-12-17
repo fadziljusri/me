@@ -13,7 +13,7 @@ const { theme, toggle } = useTheme()
     role="switch"
     :aria-checked="theme === 'dark'"
     aria-label="Dark theme"
-    class="group grid h-11 shrink-0 place-items-center rounded-full px-1"
+    class="group grid h-11 shrink-0 place-items-center rounded-full min-[360px]:px-1"
     @click="toggle"
   >
     <span
@@ -25,7 +25,7 @@ const { theme, toggle } = useTheme()
 
       <!-- Thumb -->
       <span
-        class="absolute top-1/2 left-[3px] grid size-6 -translate-y-1/2 translate-x-6 place-items-center rounded-full bg-brand text-white shadow-md transition-[translate,scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-active:scale-90 light:translate-x-0"
+        class="absolute top-1/2 left-[3px] grid size-6 -translate-y-1/2 translate-x-6 place-items-center rounded-full bg-brand text-white shadow-md transition-[translate,scale] duration-300 ease-(--ease-out) group-active:scale-90 light:translate-x-0"
         aria-hidden="true"
       >
         <Fa

@@ -90,3 +90,5 @@ sw.*
 # Playwright
 test-results
 playwright-report
+
+.agents

@@ -8,50 +8,43 @@ const years = useExperienceYears()
   <section aria-labelledby="about-title" class="container-page pt-10 pb-12 sm:pt-14 md:pb-16 lg:pt-20">
     <div class="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16 *:min-w-0">
       <div>
-        <p class="eyebrow">About</p>
-        <h1 id="about-title" class="mt-3 text-page font-black tracking-tight">
-          {{ profile.title }}
+        <p class="eyebrow rise">About {{ profile.name }}</p>
+        <h1 id="about-title" class="rise mt-3 text-page font-black tracking-tight" style="--rise-delay: 60ms">
+          Full-stack engineer working across frontend, backend and payments.
         </h1>
-        <div class="mt-6 max-w-[68ch] space-y-4 text-lg">
+        <div class="rise mt-6 max-w-[68ch] space-y-4 text-lg" style="--rise-delay: 140ms">
           <p>
-            I'm a Full-Stack Software Engineer with over {{ years }} years of professional experience building
-            production software, mainly with JavaScript, TypeScript, Vue.js, Node.js and NestJS.
+            I've spent over {{ years }} years building production software, mainly with JavaScript, TypeScript, Vue.js, Node.js and NestJS.
           </p>
           <p>
-            I specialize in payment and subscription systems and the architecture behind them: reusable SDKs adopted
-            across teams, checkout experiences on Stripe, PayPal and Klarna, and the backend services that power
-            billing and subscriptions.
+            I've worked on reusable payment SDKs adopted across teams, checkout experiences on Stripe, PayPal and
+            Klarna, and the backend services behind billing and subscriptions.
           </p>
           <p>
             I've served as interim lead of a seven-member engineering team, and I design custom AI agents and
             MCP-enabled workflows to support software delivery.
           </p>
         </div>
-        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <p class="flex items-center gap-2 text-muted">
+        <!-- Readers convinced by the intro can act here, without scrolling the whole page -->
+        <div class="rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="--rise-delay: 220ms">
+          <a :href="`mailto:${profile.email}`" class="btn-primary">
+            <Fa icon="envelope" class="text-sm" aria-hidden="true" />
+            Email me
+          </a>
+          <a :href="profile.resumeUrl" target="_blank" rel="noopener" class="btn-secondary">
+            View Resume
+            <Fa icon="up-right-from-square" class="text-sm" aria-hidden="true" />
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          <p class="flex items-center gap-2 text-muted sm:ml-2">
             <Fa icon="location-dot" aria-hidden="true" />
             {{ profile.location }}
           </p>
-          <SocialLinks />
         </div>
       </div>
 
-      <picture class="block overflow-hidden rounded-(--radius-card) border border-line bg-surface">
-        <source
-          type="image/webp"
-          srcset="/images/me-480.webp 480w, /images/me-800.webp 800w, /images/me-1200.webp 1200w"
-          sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 20rem, 100vw"
-        >
-        <img
-          src="/images/me-800.jpg"
-          width="800"
-          height="533"
-          alt="Fadzil Jusri"
-          class="aspect-[3/2] w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        >
-      </picture>
+      <!-- On phones the portrait leads; from md it sits beside the text -->
+      <HalftonePortrait class="order-first md:order-none" />
     </div>
   </section>
 </template>

@@ -5,7 +5,7 @@ import { certification, education } from '~/data/profile'
 <template>
   <AboutSection id="credentials" title="Certification and education">
     <div class="grid gap-4 md:grid-cols-2 *:min-w-0">
-      <article class="card flex flex-col gap-3 p-5 min-[400px]:flex-row min-[400px]:gap-4 md:p-6">
+      <article v-reveal class="card flex flex-col gap-3 p-5 min-[400px]:flex-row min-[400px]:gap-4 md:p-6">
         <span class="grid size-10 shrink-0 place-items-center rounded-(--radius-btn) bg-brand/10 text-link" aria-hidden="true">
           <Fa icon="certificate" />
         </span>
@@ -20,7 +20,7 @@ import { certification, education } from '~/data/profile'
         </div>
       </article>
 
-      <article class="card flex flex-col gap-3 p-5 min-[400px]:flex-row min-[400px]:gap-4 md:p-6">
+      <article v-reveal="80" class="card flex flex-col gap-3 p-5 min-[400px]:flex-row min-[400px]:gap-4 md:p-6">
         <span class="grid size-10 shrink-0 place-items-center rounded-(--radius-btn) bg-brand/10 text-link" aria-hidden="true">
           <Fa icon="graduation-cap" />
         </span>

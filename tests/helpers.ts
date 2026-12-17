@@ -67,3 +67,10 @@ export async function gotoHydrated(page: Page, path: string) {
   await page.goto(path)
   await page.waitForFunction(() => Boolean((document.querySelector('#__nuxt') as { __vue_app__?: unknown } | null)?.__vue_app__))
 }
+
+/** Wait for time-based entrance animations to finish (scroll-driven ones never "finish"). */
+export async function settleAnimations(page: Page) {
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter(a => a.timeline instanceof DocumentTimeline)
+    .map(a => a.finished.catch(() => {}))))
+}

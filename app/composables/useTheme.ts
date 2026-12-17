@@ -1,13 +1,8 @@
+import { THEME_STORAGE_KEY as STORAGE_KEY } from '~/theme-init'
+
 export type Theme = 'dark' | 'light'
 
-const STORAGE_KEY = 'theme'
 const THEME_COLORS: Record<Theme, string> = { dark: '#0e1726', light: '#f8fafc' }
-
-/**
- * Runs inline in <head> before first paint so a saved light preference never flashes dark.
- * Dark is the default; only an explicit saved choice switches to light.
- */
-export const themeInitScript = `try{if(localStorage.getItem('${STORAGE_KEY}')==='light')document.documentElement.dataset.theme='light'}catch(e){}`
 
 /** Current theme with a toggle that updates <html data-theme>, localStorage and the browser theme colour. */
 export function useTheme() {

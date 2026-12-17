@@ -4,8 +4,7 @@
 export const profile = {
   name: 'Fadzil Jusri',
   title: 'Full-Stack Software Engineer',
-  positioning: ['Software Architecture', 'Product Engineering', 'AI-Driven Development'],
-  location: 'Selangor, Malaysia',
+  location: 'Malaysia',
   siteUrl: 'https://fadziljusri.com',
 
   // Professional career start, used to calculate years of experience
@@ -52,7 +51,7 @@ export const career: Employer[] = [
         title: 'Frontend Developer',
         period: 'Mar 2023 – Jul 2025',
         summary: [
-          "Built the frontend of Mindvalley's first custom checkout with Stripe, which processed over US$132M in gross payment volume over about 2.5 years.",
+          "Built the frontend of Mindvalley's first custom checkout experience with Stripe. The production checkout processed over US$132M in gross payment volume over approximately 2.5 years.",
           'Led a production Vue 2 to Vue 3 migration and design system migrations across applications.',
           'Established automated quality gates with ESLint, Jest and Vue Test Utils in CI.',
         ],
@@ -97,33 +96,38 @@ export const career: Employer[] = [
   },
 ]
 
-export const focusAreas = [
-  { icon: 'layer-group', title: 'Full-Stack Engineering', text: 'Vue and Nuxt frontends with Node.js and NestJS APIs.' },
-  { icon: 'sitemap', title: 'Software Architecture', text: 'Microservices, gRPC APIs and SDKs shared across teams.' },
-  { icon: 'credit-card', title: 'Payments and Billing', text: 'Checkout, plan changes and upgrades on Stripe, PayPal and Klarna.' },
-  { icon: 'robot', title: 'AI-Driven Engineering', text: 'AI agents across the delivery cycle, from Figma designs to pull requests and debugging.' },
-] as const
+// The engineering focus, shown as the positioning line on Home. Payments lead as the strongest specialty.
+export const positioning = ['Payments and Subscriptions', 'Software Architecture', 'AI-Driven Engineering'] as const
 
+// Each highlight leads with one figure; the text adds context without repeating it
 export const highlights = [
   {
     title: 'Custom Checkout',
     context: 'Mindvalley',
-    text: "Built the frontend of Mindvalley's first custom checkout, which processed over US$132M in gross payment volume. Later built the Stripe Checkout Sessions integration for its successor, which passed US$11M in six months.",
+    figure: 'US$132M+',
+    figureLabel: 'gross payment volume over approximately 2.5 years',
+    text: "Built the frontend of Mindvalley's first custom checkout with Stripe. Later built the Stripe Checkout Sessions integration for its successor, which passed US$11M in six months.",
   },
   {
     title: 'Payment Component SDK',
     context: 'Mindvalley',
-    text: 'Delivered a reusable Vue and Stripe Elements payment SDK with PayPal support. Seven sales and embedded payment pages adopted it, and it processed about US$89K in its first three months.',
+    figure: '7+',
+    figureLabel: 'sales and embedded payment pages, and counting',
+    text: 'Delivered a reusable Vue and Stripe Elements payment SDK with PayPal support. It processed about US$89K in its first three months.',
   },
   {
     title: 'Custom AI Agents',
     context: 'Mindvalley',
+    figure: '4',
+    figureLabel: 'delivery workflows supported',
     text: 'Designed custom AI agents and MCP-enabled workflows for Figma-based UI implementation, Jira issue management, GitHub pull requests and application debugging.',
   },
   {
     title: 'Mobility Platform Engineering',
     context: 'SOCAR Mobility Malaysia',
-    text: 'Built backend APIs, a worker platform and operational dashboards, including DASH, which reached 100,000 jobs created in its first year.',
+    figure: '100,000',
+    figureLabel: 'jobs created in DASH in its first year',
+    text: 'Built backend APIs, a worker platform for scheduled and delayed jobs, and operational dashboards, including DASH.',
   },
 ] as const
 

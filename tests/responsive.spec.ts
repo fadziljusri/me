@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { gotoHydrated, measureLayout, PAGES, VIEWPORTS } from './helpers'
+import { measureLayout, PAGES, VIEWPORTS } from './helpers'
 
 for (const viewport of VIEWPORTS) {
   for (const { name, path } of PAGES) {
@@ -46,19 +46,13 @@ test.describe('screenshots', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
     await page.screenshot({ path: 'test-results/screenshots/home-390-first-viewport.png' })
-    // Name, title and the Resume button fit in the first screen
-    for (const locator of [page.getByRole('heading', { level: 1 }), page.getByRole('link', { name: /View Resume/ })]) {
+    // Name, title and both actions (email, resume) fit in the first screen
+    for (const locator of [page.getByRole('heading', { level: 1 }), page.getByRole('link', { name: 'Email me' }), page.getByRole('link', { name: /View Resume/ })]) {
       const box = await locator.boundingBox()
       expect(box!.y + box!.height).toBeLessThanOrEqual(844)
     }
   })
 
-  test('mobile menu expanded', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 })
-    await gotoHydrated(page, '/about/')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    await page.screenshot({ path: 'test-results/screenshots/mobile-menu-open.png' })
-  })
 
   test('home at 320 small mobile', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 })

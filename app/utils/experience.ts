@@ -31,3 +31,17 @@ export function useCurrentYear() {
   })
   return year
 }
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/**
+ * Splits a CV period such as "Aug 2025 – Present" into display text and a machine-readable
+ * month ("2025-08") for <time datetime>. "Present" gets no datetime.
+ */
+export function periodParts(period: string) {
+  return period.split(/\s+–\s+/).map((text) => {
+    const [month, year] = text.split(' ')
+    const index = MONTHS.indexOf(month ?? '')
+    return { text, datetime: index >= 0 && year ? `${year}-${String(index + 1).padStart(2, '0')}` : undefined }
+  })
+}
