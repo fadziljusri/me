@@ -21,7 +21,7 @@ const years = useExperienceYears()
             Klarna, and the backend services behind billing and subscriptions.
           </p>
           <p>
-            I've served as interim lead of a seven-member engineering team, and I design custom AI agents and
+            I've served as interim lead for seven full-stack engineers across teams, and I design custom AI agents and
             MCP-enabled workflows to support software delivery.
           </p>
         </div>

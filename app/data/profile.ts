@@ -65,7 +65,7 @@ export const career: Employer[] = [
         title: 'Full-Stack Engineer',
         period: 'Feb 2020 – Mar 2023',
         summary: [
-          'Served as interim team lead for seven full-stack team members (five full-time employees, two outsourced contributors).',
+          'Served as interim team lead for seven fellow full-stack engineers across different teams (five full-time employees, two outsourced contributors).',
           'Developed backend APIs for SOCAR and TREVO with Node.js, NestJS, Express.js and gRPC, and a worker platform for scheduled notifications, delayed jobs and analytics.',
           'Built the DASH and Buddy Driver dashboards with Nuxt and Apollo GraphQL, and CMS-enabled business websites deployed with AWS Amplify.',
         ],
@@ -99,8 +99,17 @@ export const career: Employer[] = [
 // The engineering focus, shown as the positioning line on Home. Payments lead as the strongest specialty.
 export const positioning = ['Payments and Subscriptions', 'Software Architecture', 'AI-Driven Engineering'] as const
 
-// Each highlight leads with one figure; the text adds context without repeating it
-export const highlights = [
+// Each highlight leads with a figure: a real, verifiable metric, or where there's none, a factual term from the
+// work itself. Never a count made up from examples. The text adds context without repeating it.
+export interface Highlight {
+  title: string
+  context: string
+  figure?: string
+  figureLabel?: string
+  text: string
+}
+
+export const highlights: readonly Highlight[] = [
   {
     title: 'Custom Checkout',
     context: 'Mindvalley',
@@ -116,11 +125,11 @@ export const highlights = [
     text: 'Delivered a reusable Vue and Stripe Elements payment SDK with PayPal support. It processed about US$89K in its first three months.',
   },
   {
-    title: 'Custom AI Agents',
-    context: 'Mindvalley',
-    figure: '4',
-    figureLabel: 'delivery workflows supported',
-    text: 'Designed custom AI agents and MCP-enabled workflows for Figma-based UI implementation, Jira issue management, GitHub pull requests and application debugging.',
+    title: 'Interim Lead Across Teams',
+    context: 'SOCAR Mobility Malaysia',
+    figure: '7 engineers',
+    figureLabel: 'full-stack peers led across different teams',
+    text: 'Stepped in as interim team lead for a group of five full-time employees and two outsourced contributors.',
   },
   {
     title: 'Mobility Platform Engineering',
@@ -129,7 +138,7 @@ export const highlights = [
     figureLabel: 'jobs created in DASH in its first year',
     text: 'Built backend APIs, a worker platform for scheduled and delayed jobs, and operational dashboards, including DASH.',
   },
-] as const
+]
 
 export const coreSkills = ['JavaScript', 'TypeScript', 'Vue.js', 'Nuxt', 'Node.js', 'NestJS'] as const
 
